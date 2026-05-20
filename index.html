@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cipher Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+:root {
+  --black: #0d0d0d;
+  --red:   #d42b2b;
+  --white: #ffffff;
+  --cream: #f0eeea;
+  --sand:  #e5e3de;
+  --dim:   rgba(255,255,255,0.5);
+  --rule:  rgba(255,255,255,0.1);
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans:  'Inter', sans-serif;
+  --gutter: 72px;
+  --max: 1200px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── CONTAINER ── */
+.c {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── SHARED HEADING STYLE ── */
+h1, h2, .serif {
+  font-family: var(--serif);
+  font-weight: normal;
+}
+
+/* ══════════════════════════
+   NAV
+══════════════════════════ */
+nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 66px;
+  background: var(--black);
+  border-bottom: 1px solid var(--rule);
+}
+nav .c {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo svg { width: 32px; height: 32px; flex-shrink: 0; }
+.logo-name {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.logo-name span { display: block; }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+.nav-links a {
+  font-size: 14px;
+  color: var(--white);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--red); }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: 1.5px solid var(--white);
+  font-size: 13px;
+  color: var(--white);
+  transition: background .2s, color .2s;
+}
+.nav-cta:hover { background: var(--white); color: var(--black); }
+
+/* ══════════════════════════
+   HERO
+══════════════════════════ */
+.hero {
+  padding-top: 66px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.hero-top {
+  background: var(--black);
+  padding: 80px var(--gutter) 64px;
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-top h1 {
+  font-size: 40px;
+  line-height: 1.3;
+  max-width: 580px;
+  color: var(--white);
+}
+.hero-top .btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 12px 24px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 13px;
+  transition: opacity .2s;
+}
+.hero-top .btn-red:hover { opacity: .85; }
+
+.hero-img {
+  flex: 1;
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-img img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(.45);
+}
+.hero-img-caption {
+  position: absolute;
+  bottom: 52px;
+  left: var(--gutter);
+  max-width: 500px;
+}
+.hero-img-caption h2 {
+  font-size: 40px;
+  line-height: 1.3;
+  color: var(--white);
+}
+.hero-img-caption .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 11px 22px;
+  border: 1.5px solid var(--white);
+  font-size: 13px;
+  color: var(--white);
+  transition: background .2s, color .2s;
+}
+.hero-img-caption .btn-ghost:hover { background: var(--white); color: var(--black); }
+
+/* ══════════════════════════
+   ABOUT
+══════════════════════════ */
+.about {
+  background: var(--black);
+  padding: 96px 0;
+}
+.about-lead {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.45;
+  max-width: 800px;
+  color: var(--white);
+}
+.about-lead .red { color: var(--red); }
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 64px;
+  border-top: 1px solid var(--rule);
+}
+.about-card {
+  padding: 40px 36px;
+  border-right: 1px solid var(--rule);
+}
+.about-card:last-child { border-right: none; }
+.about-card svg { width: 32px; height: 32px; margin-bottom: 18px; }
+.about-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+.about-card p { font-size: 13px; line-height: 1.7; color: var(--dim); }
+
+/* ══════════════════════════
+   WHY CIPHER
+══════════════════════════ */
+.why {
+  background: var(--sand);
+  color: var(--black);
+  padding: 96px 0;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.why-card svg { width: 40px; height: 40px; margin-bottom: 16px; }
+.why-card h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: normal;
+  margin-bottom: 10px;
+  color: var(--black);
+}
+.why-card p { font-size: 13px; line-height: 1.7; color: #555; }
+
+/* ══════════════════════════
+   PILLARS
+══════════════════════════ */
+.pillars {
+  background: var(--white);
+  color: var(--black);
+  padding: 96px 0;
+}
+.pillars h2 {
+  font-size: 38px;
+  line-height: 1.3;
+  max-width: 600px;
+  margin-bottom: 52px;
+  color: var(--black);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+}
+.pillar {
+  border-top: 2px solid var(--red);
+  padding-top: 22px;
+}
+.pillar h3 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: normal;
+  margin-bottom: 8px;
+  color: var(--black);
+}
+.pillar p { font-size: 12px; line-height: 1.65; color: #555; }
+
+/* ══════════════════════════
+   STRENGTHS + PORTFOLIO
+══════════════════════════ */
+.strengths {
+  background: var(--black);
+  padding: 96px 0;
+}
+
+/* Two equal columns, flush inside the container */
+.strengths-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ── LEFT: stats ── */
+.str-left {}
+
+.str-tag {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+.str-heading {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: normal;
+  color: var(--white);
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+.str-stats {}
+.str-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.str-stat:last-child { border-bottom: 1px solid var(--rule); }
+.str-num {
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--white);
+  min-width: 68px;
+  line-height: 1;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+.str-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+/* ── RIGHT: portfolio ── */
+.str-right {}
+
+.port-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: normal;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.acc {}
+.acc-row {
+  border-top: 1px solid var(--rule);
+}
+.acc-row:last-child { border-bottom: 1px solid var(--rule); }
+
+.acc-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+.acc-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.acc-trigger-left svg { width: 18px; height: 18px; flex-shrink: 0; }
+.acc-trigger-left span {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--white);
+}
+.acc-chevron {
+  font-size: 14px;
+  color: var(--dim);
+  transition: transform .25s;
+  flex-shrink: 0;
+}
+.acc-row.open .acc-chevron { transform: rotate(180deg); }
+
+.acc-panel { display: none; }
+.acc-row.open .acc-panel {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  gap: 16px;
+  padding-bottom: 18px;
+  align-items: start;
+}
+.acc-panel p { font-size: 13px; line-height: 1.7; color: var(--dim); }
+.acc-panel img { width: 160px; height: 96px; object-fit: cover; }
+
+/* ══════════════════════════
+   SERVICES
+══════════════════════════ */
+.services {
+  background: var(--black);
+  padding: 80px 0 0;
+}
+.svc-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.svc-heading {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: normal;
+  color: var(--white);
+  margin-bottom: 40px;
+}
+.svc-slider-wrap { overflow: hidden; padding: 0 var(--gutter); }
+.svc-track {
+  display: flex;
+  gap: 20px;
+  transition: transform .38s ease;
+}
+.svc-card {
+  flex: 0 0 calc(50% - 10px);
+  background: var(--cream);
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+}
+.svc-card-img {
+  position: absolute;
+  inset: 0;
+  left: 45%;
+}
+.svc-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--cream) 0%, transparent 50%);
+}
+.svc-card-img img { height: 100%; object-fit: cover; }
+.svc-card-body {
+  position: relative;
+  z-index: 1;
+  max-width: 50%;
+}
+.svc-card-body h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--black);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.svc-card-body p { font-size: 12px; color: #555; margin-bottom: 20px; }
+.svc-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 17px;
+}
+.svc-controls {
+  display: flex;
+  gap: 10px;
+  padding: 20px var(--gutter) 64px;
+}
+.svc-btn {
+  width: 40px; height: 40px;
+  background: none;
+  border: 1px solid rgba(255,255,255,.2);
+  color: var(--white);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+}
+.svc-btn:hover { background: var(--white); color: var(--black); }
+
+/* ══════════════════════════
+   TARGETING
+══════════════════════════ */
+.targeting {
+  background: var(--white);
+  color: var(--black);
+  padding: 96px 0;
+}
+.targeting-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.targeting-img img { height: 400px; object-fit: cover; }
+.targeting-content h2 {
+  font-size: 36px;
+  line-height: 1.3;
+  margin-bottom: 32px;
+  color: var(--black);
+}
+.checklist { display: flex; flex-direction: column; gap: 16px; }
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+}
+.chk {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.targeting-content .btn-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 12px 24px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 13px;
+  transition: opacity .2s;
+}
+.targeting-content .btn-red:hover { opacity: .85; }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--rule);
+  padding: 0 0 36px;
+}
+.footer-wm {
+  font-family: var(--serif);
+  font-size: 110px;
+  color: rgba(255,255,255,.04);
+  line-height: 1;
+  letter-spacing: -3px;
+  padding: 20px var(--gutter) 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.footer-body {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 48px var(--gutter) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.footer-left { display: flex; flex-direction: column; gap: 22px; }
+.footer-mail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.footer-mail .ico { color: var(--red); font-size: 16px; }
+.footer-mail a { color: var(--dim); }
+.footer-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.fcol h5 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: var(--white);
+}
+.fcol ul { display: flex; flex-direction: column; gap: 9px; }
+.fcol a { font-size: 13px; color: var(--dim); transition: color .2s; }
+.fcol a:hover, .fcol a.act { color: var(--red); }
+.offices { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.offices span { font-size: 13px; color: var(--dim); }
+.footer-base {
+  max-width: var(--max);
+  margin: 36px auto 0;
+  padding: 18px var(--gutter) 0;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: rgba(255,255,255,.25);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="c">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="#d42b2b" stroke-width="2"/>
+        <circle cx="16" cy="16" r="7.5" stroke="#d42b2b" stroke-width="1.6"/>
+        <line x1="16" y1="2"  x2="16" y2="6.5" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/>
+        <line x1="16" y1="25.5" x2="16" y2="30" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/>
+        <line x1="2"  y1="16" x2="6.5" y2="16" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/>
+        <line x1="25.5" y1="16" x2="30" y2="16" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.4" fill="#d42b2b"/>
+        <line x1="16" y1="16" x2="16" y2="10.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="21"  y2="16"  stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-name"><span>Cipher</span><span>Media</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why Cipher</a>
+    </div>
+    <a href="#contact" class="nav-cta">Connect with us &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-top">
+    <h1>Unleash measurable growth with performance driven marketing!</h1>
+    <a href="#contact" class="btn-red">Connect with us &rarr;</a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80" alt="Digital Marketing Team">
+    <div class="hero-img-caption">
+      <h2>Begin your journey toward success with us</h2>
+      <a href="#about" class="btn-ghost">Contact us &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="c">
+    <p class="about-lead">
+      Cipher Media is where <span class="red">PERFORMANCE</span> meets <span class="red">POTENTIAL.</span>
+      Our name stands for unlocking <span class="red">"WHAT'S NEXT."</span>
+      We decode your marketing challenges into powerful, measurable results through data, creativity, and innovation.
+    </p>
+    <div class="about-cards">
+      <div class="about-card">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M3 24L9 11L16 17L23 7L29 11" stroke="#d42b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="24" r="2.2" fill="#d42b2b"/></svg>
+        <h3>Our mission</h3>
+        <p>To empower brands to grow profitably through marketing that's as strategic as it is scalable — decoding complexity into clarity.</p>
+      </div>
+      <div class="about-card">
+        <svg viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="10" height="10" stroke="#d42b2b" stroke-width="2"/><rect x="19" y="3" width="10" height="10" stroke="#d42b2b" stroke-width="2"/><rect x="3" y="19" width="10" height="10" stroke="#d42b2b" stroke-width="2"/><rect x="19" y="19" width="10" height="10" stroke="#d42b2b" stroke-width="2" opacity=".35"/></svg>
+        <h3>Our vision</h3>
+        <p>To be the leading force in performance marketing, driving sustainable growth for brands worldwide through data, creativity, and innovation.</p>
+      </div>
+      <div class="about-card">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="#d42b2b" stroke-width="2"/><path d="M10 16L14 20L22 12" stroke="#d42b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Our goal</h3>
+        <p>At Cipher Media, our goal is to transform marketing potential into measurable business impact across every channel and market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CIPHER -->
+<section class="why" id="why">
+  <div class="c">
+    <div class="why-grid">
+      <div class="why-card">
+        <svg viewBox="0 0 40 40" fill="none"><line x1="5" y1="20" x2="14" y2="20" stroke="#d42b2b" stroke-width="2.2" stroke-linecap="round"/><line x1="26" y1="20" x2="35" y2="20" stroke="#d42b2b" stroke-width="2.2" stroke-linecap="round"/><line x1="20" y1="5" x2="20" y2="14" stroke="#d42b2b" stroke-width="2.2" stroke-linecap="round"/><line x1="20" y1="26" x2="20" y2="35" stroke="#d42b2b" stroke-width="2.2" stroke-linecap="round"/><line x1="9" y1="9" x2="14" y2="14" stroke="#d42b2b" stroke-width="1.8" stroke-linecap="round"/><line x1="26" y1="26" x2="31" y2="31" stroke="#d42b2b" stroke-width="1.8" stroke-linecap="round"/><line x1="31" y1="9" x2="26" y2="14" stroke="#d42b2b" stroke-width="1.8" stroke-linecap="round"/><line x1="9" y1="31" x2="14" y2="26" stroke="#d42b2b" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Global Operations</h3>
+        <p>We maintain a powerful network of 10+ strategic office locations across 5 key regions: Dubai, India, Indonesia, Vietnam, and Amsterdam.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="4" width="13" height="13" stroke="#d42b2b" stroke-width="2.2"/><rect x="23" y="4" width="13" height="13" stroke="#d42b2b" stroke-width="2.2"/><rect x="4" y="23" width="13" height="13" stroke="#d42b2b" stroke-width="2.2"/><rect x="23" y="23" width="13" height="13" stroke="#d42b2b" stroke-width="2.2" opacity=".35"/></svg>
+        <h3>Client Diversity</h3>
+        <p>Our solutions serve clients across 51+ countries spanning major global markets including USA/Canada, MENA, Europe, Southeast Asia, and Australia.</p>
+      </div>
+      <div class="why-card">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M5 28L12 15L20 22L28 10L35 16" stroke="#d42b2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="28" r="2.2" fill="#d42b2b"/><circle cx="35" cy="16" r="2.2" fill="#d42b2b"/></svg>
+        <h3>Technical Reach</h3>
+        <p>Our technology connects with 2.5B+ devices worldwide, delivering 12.5B+ monthly impressions to find your ideal audience anywhere they engage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="c">
+    <h2>5 key pillars to engage with your customers</h2>
+    <div class="pillars-grid">
+      <div class="pillar"><h3>Audiences</h3><p>Most powerful targeting suite powered by 3rd and 1st party data</p></div>
+      <div class="pillar"><h3>Research</h3><p>Understand consumer needs beyond clicks &amp; impressions</p></div>
+      <div class="pillar"><h3>Creatives</h3><p>Enable your marketing objectives with engaging content</p></div>
+      <div class="pillar"><h3>Optimization</h3><p>Real-time improvements based on campaign performance</p></div>
+      <div class="pillar"><h3>Attribution</h3><p>Measure real-time actions in unique users, clicks, and conversions</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS + PORTFOLIO -->
+<section class="strengths" id="strengths">
+  <div class="c">
+    <div class="strengths-grid">
+
+      <!-- LEFT -->
+      <div class="str-left">
+        <span class="str-tag">Our</span>
+        <h2 class="str-heading">Strengths</h2>
+        <div class="str-stats">
+          <div class="str-stat">
+            <div class="str-num">200+</div>
+            <div class="str-desc">Advertisers trust our expertise to deliver measurable growth across 51 countries and multiple digital channels.</div>
+          </div>
+          <div class="str-stat">
+            <div class="str-num">6</div>
+            <div class="str-desc">Strategic office locations spanning Dubai, India, Indonesia, China, Australia and USA to serve global markets.</div>
+          </div>
+          <div class="str-stat">
+            <div class="str-num">15+</div>
+            <div class="str-desc">Years of management experience delivering data-driven campaigns and ROI-focused marketing solutions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="str-right">
+        <p class="port-title">Industry Portfolio</p>
+
+        <div class="acc">
+
+          <div class="acc-row open">
+            <div class="acc-trigger" onclick="tog(this)">
+              <div class="acc-trigger-left">
+                <svg viewBox="0 0 18 18" fill="none"><path d="M2 13L6 6L10 10L14 4L16 6" stroke="#d42b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Fintech</span>
+              </div>
+              <span class="acc-chevron">&#8964;</span>
+            </div>
+            <div class="acc-panel">
+              <p>From digital banking to investment platforms, we drive high-value user acquisition and transactions for financial technology leaders with compliance-focused strategies.</p>
+              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=320&q=80" alt="Fintech">
+            </div>
+          </div>
+
+          <div class="acc-row">
+            <div class="acc-trigger" onclick="tog(this)">
+              <div class="acc-trigger-left">
+                <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" stroke="#d42b2b" stroke-width="1.6"/><rect x="10" y="2" width="6" height="6" stroke="#d42b2b" stroke-width="1.6"/><rect x="2" y="10" width="6" height="6" stroke="#d42b2b" stroke-width="1.6"/><rect x="10" y="10" width="6" height="6" stroke="#d42b2b" stroke-width="1.6" opacity=".35"/></svg>
+                <span>E-commerce</span>
+              </div>
+              <span class="acc-chevron">&#8964;</span>
+            </div>
+            <div class="acc-panel">
+              <p>We accelerate e-commerce growth through precision targeting, retargeting, and conversion-optimised campaigns that maximise ROAS at every funnel stage.</p>
+              <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=320&q=80" alt="E-commerce">
+            </div>
+          </div>
+
+          <div class="acc-row">
+            <div class="acc-trigger" onclick="tog(this)">
+              <div class="acc-trigger-left">
+                <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#d42b2b" stroke-width="1.6"/><path d="M6 9L8 11L12 7" stroke="#d42b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Delivery</span>
+              </div>
+              <span class="acc-chevron">&#8964;</span>
+            </div>
+            <div class="acc-panel">
+              <p>For food delivery and logistics brands, we drive app installs and repeat orders through hyper-local targeting and time-sensitive creative campaigns.</p>
+              <img src="https://images.unsplash.com/photo-1619468129361-605ebea04b44?w=320&q=80" alt="Delivery">
+            </div>
+          </div>
+
+          <div class="acc-row">
+            <div class="acc-trigger" onclick="tog(this)">
+              <div class="acc-trigger-left">
+                <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="10" rx="1" stroke="#d42b2b" stroke-width="1.6"/><circle cx="9" cy="9" r="1.8" fill="#d42b2b" opacity=".5"/></svg>
+                <span>OTT</span>
+              </div>
+              <span class="acc-chevron">&#8964;</span>
+            </div>
+            <div class="acc-panel">
+              <p>We help streaming platforms grow subscriber bases through campaigns that reach cord-cutters across connected devices and smart TVs.</p>
+              <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=320&q=80" alt="OTT Streaming">
+            </div>
+          </div>
+
+          <div class="acc-row">
+            <div class="acc-trigger" onclick="tog(this)">
+              <div class="acc-trigger-left">
+                <svg viewBox="0 0 18 18" fill="none"><path d="M2 14L6 7L10 11L14 4" stroke="#d42b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Gaming</span>
+              </div>
+              <span class="acc-chevron">&#8964;</span>
+            </div>
+            <div class="acc-panel">
+              <p>From casual to hardcore gaming, we drive installs and in-app purchases with creative that converts and audience segments that consistently perform.</p>
+              <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=320&q=80" alt="Gaming">
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="c">
+    <p class="svc-label">What we offer</p>
+    <p class="svc-heading">Our Services</p>
+  </div>
+  <div class="svc-slider-wrap">
+    <div class="svc-track" id="track">
+
+      <div class="svc-card">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=600&q=80" alt="Mobile App Marketing"></div>
+        <div class="svc-card-body">
+          <h3>App Install Campaigns</h3>
+          <p>Targeted Growth Across Key Mobile Channels</p>
+          <a href="#contact" class="svc-arrow">&#8599;</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&q=80" alt="Connected TV Advertising"></div>
+        <div class="svc-card-body">
+          <h3>Connected TV Advertising</h3>
+          <p>Unlocking New User Acquisition at Scale</p>
+          <a href="#contact" class="svc-arrow">&#8599;</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=600&q=80" alt="Programmatic Advertising"></div>
+        <div class="svc-card-body">
+          <h3>Programmatic Advertising</h3>
+          <p>Precision at Scale for User Acquisition</p>
+          <a href="#contact" class="svc-arrow">&#8599;</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="Brand Strategy"></div>
+        <div class="svc-card-body">
+          <h3>Brandformance</h3>
+          <p>Where Branding Meets Performance</p>
+          <a href="#contact" class="svc-arrow">&#8599;</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-card-img"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=600&q=80" alt="Video Advertising"></div>
+        <div class="svc-card-body">
+          <h3>Fluence Market</h3>
+          <p>Precision Ad Delivery Across YouTube &amp; Beyond</p>
+          <a href="#contact" class="svc-arrow">&#8599;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="svc-controls">
+    <button class="svc-btn" onclick="slide(-1)">&#8592;</button>
+    <button class="svc-btn" onclick="slide(1)">&#8594;</button>
+  </div>
+</section>
+
+<!-- TARGETING -->
+<section class="targeting" id="targeting">
+  <div class="c">
+    <div class="targeting-grid">
+      <div class="targeting-img">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=700&q=80" alt="Data Analytics Dashboard">
+      </div>
+      <div class="targeting-content">
+        <h2>Precision Targeting for Maximum Impact</h2>
+        <ul class="checklist">
+          <li><span class="chk">&#10003;</span> Geographic targeting to country, state, city level</li>
+          <li><span class="chk">&#10003;</span> Device &amp; OS-based segmentation</li>
+          <li><span class="chk">&#10003;</span> Contextual behavior tracking</li>
+          <li><span class="chk">&#10003;</span> Interest-based audience profiling</li>
+          <li><span class="chk">&#10003;</span> Language preferences</li>
+          <li><span class="chk">&#10003;</span> Hyperlocal polygon targeting</li>
+        </ul>
+        <a href="#contact" class="btn-red">Get started &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-wm">CIPHER MEDIA</div>
+  <div class="footer-body">
+    <div class="footer-left">
+      <a href="#home" class="logo">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#d42b2b" stroke-width="2"/><circle cx="16" cy="16" r="7.5" stroke="#d42b2b" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="6.5" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="25.5" x2="16" y2="30" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="16" x2="6.5" y2="16" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/><line x1="25.5" y1="16" x2="30" y2="16" stroke="#d42b2b" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="#d42b2b"/><line x1="16" y1="16" x2="16" y2="10.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><line x1="16" y1="16" x2="21" y2="16" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <div class="logo-name"><span>Cipher</span><span>Media</span></div>
+      </a>
+      <div class="footer-mail">
+        <span class="ico">&#9993;</span>
+        <div>Drop an email<br><a href="mailto:contact@ciphermedia.com">contact@ciphermedia.com</a></div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="fcol">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#home" class="act">Home</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h5>Offices</h5>
+        <div class="offices">
+          <span>UAE</span><span>India</span><span>Indonesia</span>
+          <span>Russia</span><span>China</span><span>USA</span><span>Australia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">&copy; 2025, Cipher Media LLC</div>
+</footer>
+
+<script>
+function tog(trigger) {
+  var row = trigger.parentElement;
+  var open = row.classList.contains('open');
+  document.querySelectorAll('.acc-row').forEach(function(r){ r.classList.remove('open'); });
+  if (!open) row.classList.add('open');
+}
+
+var pos = 0;
+var track = document.getElementById('track');
+function slide(d) {
+  var cards = track.querySelectorAll('.svc-card');
+  var w = cards[0].offsetWidth + 20;
+  pos = Math.max(0, Math.min(pos + d, cards.length - 2));
+  track.style.transform = 'translateX(-' + pos * w + 'px)';
+}
+</script>
+</body>
+</html>
